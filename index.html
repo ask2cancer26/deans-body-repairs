@@ -155,7 +155,7 @@ nav {
 /* ─── HERO ───────────────────────────────────────────── */
 .hero {
   position: relative;
-  background: var(--ink);
+  background: var(--ink) url('img/hero.jpg') center/cover no-repeat;
   overflow: hidden;
   min-height: 88vh;
   display: flex;
@@ -534,7 +534,7 @@ nav {
 .ba-after {
   background-color: #3a2a1a;
   background-image: url('img/after-bmw.jpg');
-  clip-path: inset(0 50% 0 0);
+  clip-path: inset(0 0 0 50%);
   transition: none;
 }
 .ba-after-alt {
@@ -1068,13 +1068,13 @@ footer {
   padding: 3px 8px;
 }
 
-/* Placeholder gallery items */
-.gi1 { background-color: #b8a898; background-image: url('img/shop-exterior.jpg'); }
-.gi2 { background-color: #5a4a3a; background-image: url('img/paint-booth-1.jpg'); }
-.gi3 { background-color: #3a3a3a; background-image: url('img/prep-1.jpg'); }
-.gi4 { background-color: #4a4a4a; background-image: url('img/prep-2.jpg'); }
-.gi5 { background-color: #5a5a5a; background-image: url('img/prep-3.jpg'); }
-.gi6 { background-color: #6a5a4a; background-image: url('img/after-bmw.jpg'); }
+/* Gallery items — mapped to real images */
+.gi1 { background-color: #3a2a1a; background-image: url('img/after-bmw.jpg'); background-position: center bottom; }
+.gi2 { background-color: #1e1e1e; background-image: url('img/black-car-1.jpg'); }
+.gi3 { background-color: #4a3a2a; background-image: url('img/after-vauxhall.jpg'); background-position: center top; }
+.gi4 { background-color: #2a2a2a; background-image: url('img/black-car-1.jpg'); background-position: left center; }
+.gi5 { background-color: #3a2a1a; background-image: url('img/after-bmw.jpg'); background-position: right center; }
+.gi6 { background-color: #4a3a2a; background-image: url('img/after-vauxhall.jpg'); }
 
 /* ─── STATS BAR ─────────────────────────────────────── */
 .stats-bar {
@@ -1154,12 +1154,6 @@ footer {
 <!-- ═══════════════════════════════════════════════════ HERO -->
 <section class="hero">
   <div class="hero-bg"></div>
-  <div class="hero-img-grid">
-    <div class="hero-panel hp1"></div>
-    <div class="hero-panel hp2"></div>
-    <div class="hero-panel hp3"></div>
-    <div class="hero-panel hp4"></div>
-  </div>
   <div class="hero-content">
     <div class="hero-since">Unit 3a, Graves Estate, Welling — Since 1996</div>
     <h1>Welling's Trusted<br><em>Body Repair</em><br>Specialist.</h1>
@@ -1289,12 +1283,8 @@ footer {
 
     <!-- Slider -->
     <div class="ba-slider-wrap" id="baSlider">
-      <div class="ba-before" id="baBefore">
-        <div class="ba-placeholder-label">Before — Add your before photo here<br><small style="font-size:0.7rem;opacity:0.6">Filename: img/before-bmw.jpg</small></div>
-      </div>
-      <div class="ba-after" id="baAfter">
-        <div class="ba-placeholder-label" style="right:0;left:auto;transform:translate(50%,-50%);left:50%;">After — Add your after photo here<br><small style="font-size:0.7rem;opacity:0.6">Filename: img/after-bmw.jpg</small></div>
-      </div>
+      <div class="ba-before" id="baBefore"></div>
+      <div class="ba-after" id="baAfter"></div>
       <div class="ba-divider" id="baDivider"></div>
       <div class="ba-handle" id="baHandle">
         <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -1599,7 +1589,7 @@ const pairs = [
 function setPos(x) {
   const rect = slider.getBoundingClientRect();
   pos = Math.min(95, Math.max(5, ((x - rect.left) / rect.width) * 100));
-  afterEl.style.clipPath = `inset(0 ${100 - pos}% 0 0)`;
+  afterEl.style.clipPath = `inset(0 0 0 ${100 - pos}%)`;
   divider.style.left = pos + '%';
   handle.style.left  = pos + '%';
 }
@@ -1613,7 +1603,7 @@ window.addEventListener('touchmove',  e => { if (dragging) setPos(e.touches[0].c
 window.addEventListener('touchend',   () => { dragging = false; });
 
 // init
-afterEl.style.clipPath = `inset(0 50% 0 0)`;
+afterEl.style.clipPath = `inset(0 0 0 50%)`;
 
 function switchPair(idx, tab) {
   document.querySelectorAll('.ba-tab').forEach(t => t.classList.remove('active'));
@@ -1622,7 +1612,7 @@ function switchPair(idx, tab) {
   document.getElementById('baBefore').style.backgroundImage = p.beforeBg.split(',')[0];
   document.getElementById('baAfter').style.backgroundImage  = p.afterBg.split(',')[0];
   pos = 50;
-  afterEl.style.clipPath = 'inset(0 50% 0 0)';
+  afterEl.style.clipPath = 'inset(0 0 0 50%)';
   divider.style.left = '50%';
   handle.style.left  = '50%';
 }
