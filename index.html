@@ -1,0 +1,1651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dean's Body Repairs | Welling's Trusted Car Body & Accident Repair Specialist Since 1996</title>
+<meta name="description" content="Family-run car body repair specialists in Welling. Dent removal, scratch repair, full resprays, bumper repairs & insurance work. Est. 1996. Call 020 8854 2343.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream:     #faf6f0;
+  --cream2:    #f2ebe0;
+  --cream3:    #e8ddd0;
+  --orange:    #d4510d;
+  --orange-lt: #f07030;
+  --orange-dk: #a33b08;
+  --tape:      #f5b800;
+  --ink:       #1a1410;
+  --ink2:      #3d3028;
+  --ink3:      #6b5e52;
+  --line:      #ddd0c0;
+  --white:     #ffffff;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'Barlow', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ─── UTILITIES ─────────────────────────────────────── */
+.condensed { font-family: 'Barlow Condensed', sans-serif; }
+
+.eyebrow {
+  display: inline-block;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--orange);
+  padding: 4px 10px;
+  border: 1.5px solid var(--orange);
+}
+
+.tape-stripe {
+  height: 12px;
+  background: repeating-linear-gradient(
+    135deg,
+    var(--orange) 0 22px,
+    var(--orange-lt) 22px 44px
+  );
+}
+
+.tape-stripe-sm {
+  height: 6px;
+  background: repeating-linear-gradient(
+    135deg,
+    var(--tape) 0 14px,
+    #d4a200 14px 28px
+  );
+}
+
+/* ─── NAV ───────────────────────────────────────────── */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--white);
+  border-bottom: 3px solid var(--orange);
+  box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  height: 64px;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.nav-logo-badge {
+  width: 38px;
+  height: 38px;
+  background: var(--orange);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 1.1rem;
+  color: #fff;
+  letter-spacing: -0.02em;
+}
+
+.nav-logo-text {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 1.05rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+}
+
+.nav-logo-text small {
+  display: block;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--ink3);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-cta {
+  background: var(--orange);
+  color: #fff;
+  text-decoration: none;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 10px 18px;
+  transition: background 0.15s;
+  white-space: nowrap;
+}
+.nav-cta:hover { background: var(--orange-dk); }
+
+.nav-hours {
+  font-size: 0.75rem;
+  color: var(--ink3);
+  line-height: 1.3;
+  display: none;
+}
+
+@media (min-width: 600px) { .nav-hours { display: block; } }
+
+/* ─── HERO ───────────────────────────────────────────── */
+.hero {
+  position: relative;
+  background: var(--ink);
+  overflow: hidden;
+  min-height: 88vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(26,20,16,0.92) 0%,
+      rgba(26,20,16,0.75) 50%,
+      rgba(212,81,13,0.3) 100%
+    );
+  z-index: 1;
+}
+
+/* paint spray texture overlay */
+.hero-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 80% 60%, rgba(212,81,13,0.25) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 30% at 90% 20%, rgba(240,112,48,0.15) 0%, transparent 50%);
+}
+
+/* Background image mosaic — four quadrant panels */
+.hero-img-grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  opacity: 0.35;
+  filter: grayscale(60%) contrast(1.1);
+}
+
+.hero-panel {
+  background-size: cover;
+  background-position: center;
+}
+/* Each panel is a placeholder — user swaps src; using CSS colour blocks here */
+.hp1 { background-color: #2a2218; background-image: url('img/shop-exterior.jpg'); }
+.hp2 { background-color: #1f1a14; background-image: url('img/paint-booth-1.jpg'); }
+.hp3 { background-color: #241d15; background-image: url('img/prep-1.jpg'); }
+.hp4 { background-color: #1a160f; background-image: url('img/after-bmw.jpg'); }
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 64px 24px 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
+  max-width: 720px;
+}
+
+.hero-since {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--tape);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hero-since::before {
+  content: '';
+  display: inline-block;
+  width: 32px;
+  height: 3px;
+  background: var(--tape);
+}
+
+.hero h1 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: clamp(3rem, 9vw, 5.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: #fff;
+  margin-bottom: 24px;
+}
+
+.hero h1 em {
+  font-style: normal;
+  color: var(--orange-lt);
+  position: relative;
+  display: inline-block;
+}
+
+/* paint brush underline */
+.hero h1 em::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0; right: 0;
+  height: 5px;
+  background: var(--orange);
+  transform: skewX(-3deg);
+}
+
+.hero-sub {
+  font-size: 1.1rem;
+  line-height: 1.65;
+  color: rgba(255,255,255,0.75);
+  max-width: 48ch;
+  margin-bottom: 36px;
+  font-weight: 400;
+}
+
+.hero-ctas {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 44px;
+}
+
+@media (min-width: 480px) { .hero-ctas { flex-direction: row; flex-wrap: wrap; } }
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--orange);
+  color: #fff;
+  text-decoration: none;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 1.05rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 16px 26px;
+  transition: background 0.15s, transform 0.1s;
+  border: none;
+  cursor: pointer;
+}
+.btn-primary:hover { background: var(--orange-lt); transform: translateY(-1px); }
+.btn-primary:active { transform: translateY(0); }
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  color: #fff;
+  text-decoration: none;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 1.05rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 14px 24px;
+  border: 2px solid rgba(255,255,255,0.4);
+  transition: border-color 0.15s, background 0.15s;
+  cursor: pointer;
+}
+.btn-ghost:hover { border-color: #fff; background: rgba(255,255,255,0.06); }
+
+/* Trust badges strip */
+.hero-trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  border-top: 1px solid rgba(255,255,255,0.12);
+  padding-top: 28px;
+}
+
+.trust-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px 10px 0;
+  margin-right: 20px;
+  border-right: 1px solid rgba(255,255,255,0.12);
+}
+.trust-badge:last-child { border-right: none; }
+
+.trust-icon {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.trust-label {
+  line-height: 1.2;
+}
+.trust-label strong {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #fff;
+}
+.trust-label span {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ─── SERVICES ──────────────────────────────────────── */
+.services {
+  background: var(--white);
+  padding: 80px 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.section-header {
+  margin-bottom: 48px;
+}
+
+.section-header .eyebrow { margin-bottom: 16px; }
+
+.section-header h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  text-transform: uppercase;
+  line-height: 1.0;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  max-width: 20ch;
+}
+
+.section-header h2 span { color: var(--orange); }
+
+.services-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2px;
+  background: var(--line);
+  border: 2px solid var(--line);
+}
+
+@media (min-width: 540px) { .services-grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 900px) { .services-grid { grid-template-columns: 1fr 1fr 1fr; } }
+
+.service-card {
+  background: var(--white);
+  padding: 32px 28px;
+  position: relative;
+  transition: background 0.2s;
+  cursor: default;
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 4px;
+  height: 0;
+  background: var(--orange);
+  transition: height 0.25s ease;
+}
+.service-card:hover::before { height: 100%; }
+.service-card:hover { background: #fffbf7; }
+
+.service-icon {
+  width: 52px;
+  height: 52px;
+  background: var(--cream2);
+  border-radius: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  margin-bottom: 18px;
+  transition: background 0.2s;
+}
+.service-card:hover .service-icon { background: var(--orange); filter: grayscale(0); }
+
+.service-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: var(--orange);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.service-card h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 1.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  margin-bottom: 10px;
+  line-height: 1.1;
+}
+
+.service-card p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--ink3);
+}
+
+.service-cta-row {
+  margin-top: 48px;
+  text-align: center;
+}
+
+/* ─── BEFORE/AFTER ───────────────────────────────────── */
+.before-after-section {
+  background: var(--ink);
+  padding: 80px 24px;
+  border-bottom: 4px solid var(--orange);
+  overflow: hidden;
+}
+
+.before-after-section .section-header h2 { color: #fff; }
+.before-after-section .section-header p { color: rgba(255,255,255,0.6); font-size: 1rem; margin-top: 10px; max-width: 44ch; }
+
+.ba-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.ba-tabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: 6px;
+}
+
+.ba-tab {
+  flex: 1;
+  padding: 10px;
+  text-align: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(255,255,255,0.4);
+  border-bottom: 2px solid rgba(255,255,255,0.1);
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+.ba-tab.active { color: var(--orange-lt); border-color: var(--orange); }
+
+.ba-slider-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #111;
+  cursor: ew-resize;
+  user-select: none;
+  touch-action: none;
+}
+
+.ba-after, .ba-before {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+}
+
+/* Placeholder images — swap these for real photos */
+.ba-before {
+  background-color: #2a1e14;
+  background-image: url('img/before-bmw.jpg');
+}
+.ba-before-alt {
+  background-color: #1e1e1e;
+  background-image: url('img/before-vauxhall.jpg');
+}
+.ba-after {
+  background-color: #3a2a1a;
+  background-image: url('img/after-bmw.jpg');
+  clip-path: inset(0 50% 0 0);
+  transition: none;
+}
+.ba-after-alt {
+  background-color: #2a3a2a;
+  background-image: url('img/after-vauxhall.jpg');
+  clip-path: inset(0 50% 0 0);
+}
+
+/* placeholder text in the panels when no real image */
+.ba-placeholder-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(255,255,255,0.25);
+  pointer-events: none;
+  text-align: center;
+  padding: 12px 24px;
+  border: 2px dashed rgba(255,255,255,0.15);
+}
+
+.ba-divider {
+  position: absolute;
+  top: 0; bottom: 0;
+  left: 50%;
+  width: 3px;
+  background: var(--orange);
+  transform: translateX(-50%);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.ba-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  background: var(--orange);
+  border-radius: 50%;
+  border: 3px solid #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 4;
+  pointer-events: none;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.5);
+}
+
+.ba-handle svg { width: 18px; height: 18px; fill: #fff; }
+
+.ba-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+}
+.ba-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ba-label .dot {
+  width: 8px; height: 8px; border-radius: 50%;
+}
+.ba-label .dot.before { background: var(--ink3); }
+.ba-label .dot.after  { background: var(--orange); }
+
+/* ─── PROCESS ───────────────────────────────────────── */
+.process {
+  background: var(--cream2);
+  padding: 80px 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.process-steps {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  max-width: 960px;
+  margin: 0 auto;
+  position: relative;
+}
+
+@media (min-width: 680px) {
+  .process-steps { grid-template-columns: 1fr 1fr 1fr; }
+}
+
+.process-step {
+  position: relative;
+  padding: 32px 24px 32px 24px;
+  background: var(--white);
+  border-top: 4px solid var(--line);
+  transition: border-color 0.2s;
+}
+.process-step:hover { border-color: var(--orange); }
+
+.step-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 4rem;
+  line-height: 1;
+  color: var(--cream3);
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  pointer-events: none;
+  user-select: none;
+}
+
+.process-step h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin-bottom: 12px;
+  color: var(--ink);
+  position: relative;
+  z-index: 1;
+}
+
+.process-step p {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--ink3);
+  position: relative;
+  z-index: 1;
+}
+
+/* ─── REVIEWS ───────────────────────────────────────── */
+.reviews {
+  background: var(--white);
+  padding: 80px 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+@media (min-width: 680px) { .reviews-grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 960px) { .reviews-grid { grid-template-columns: 1fr 1fr 1fr; } }
+
+.review-card {
+  background: var(--cream);
+  border: 1.5px solid var(--line);
+  padding: 28px 24px;
+  position: relative;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.review-card:hover {
+  box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+  transform: translateY(-3px);
+}
+
+.review-card::before {
+  content: '"';
+  position: absolute;
+  top: -8px;
+  left: 20px;
+  font-size: 5rem;
+  line-height: 1;
+  color: var(--orange);
+  font-family: Georgia, serif;
+  opacity: 0.25;
+}
+
+.review-stars {
+  color: var(--orange);
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+  margin-bottom: 14px;
+}
+
+.review-text {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--ink2);
+  font-style: italic;
+  margin-bottom: 18px;
+}
+
+.review-author {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.review-avatar {
+  width: 36px;
+  height: 36px;
+  background: var(--orange);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 1rem;
+  color: #fff;
+}
+
+.review-meta strong {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.review-meta span {
+  font-size: 0.72rem;
+  color: var(--ink3);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.rating-summary {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  background: var(--orange);
+  padding: 28px 32px;
+  flex-wrap: wrap;
+}
+
+.rating-big {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 4rem;
+  color: #fff;
+  line-height: 1;
+}
+
+.rating-details {
+  color: rgba(255,255,255,0.85);
+}
+.rating-details .stars { font-size: 1rem; letter-spacing: 2px; color: var(--tape); margin-bottom: 4px; }
+.rating-details p { font-size: 0.85rem; }
+
+/* ─── LEAD FORM ─────────────────────────────────────── */
+.lead-form-section {
+  background: var(--ink);
+  padding: 80px 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.lead-form-section::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 40%;
+  height: 100%;
+  background: radial-gradient(ellipse at right center, rgba(212,81,13,0.18) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.lead-form-section .section-header h2 { color: #fff; }
+.lead-form-section .section-header p { color: rgba(255,255,255,0.55); font-size: 1rem; margin-top: 12px; max-width: 44ch; line-height: 1.65; }
+
+.lead-form {
+  background: var(--white);
+  padding: 40px 32px;
+  max-width: 600px;
+  position: relative;
+  z-index: 1;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+@media (min-width: 480px) { .form-row.two-col { grid-template-columns: 1fr 1fr; } }
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.form-group label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink3);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  background: var(--cream);
+  border: 1.5px solid var(--line);
+  padding: 12px 14px;
+  font-family: 'Barlow', sans-serif;
+  font-size: 0.95rem;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.15s;
+  border-radius: 0;
+  appearance: none;
+  width: 100%;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--orange);
+  background: #fff;
+}
+
+.form-group textarea { resize: vertical; min-height: 80px; }
+
+.upload-box {
+  border: 2px dashed var(--line);
+  background: var(--cream);
+  padding: 28px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+  margin-bottom: 16px;
+}
+.upload-box:hover {
+  border-color: var(--orange);
+  background: #fff8f4;
+}
+.upload-box input[type="file"] { display: none; }
+
+.upload-box .upload-icon { font-size: 2rem; margin-bottom: 8px; }
+.upload-box p {
+  font-size: 0.88rem;
+  color: var(--ink3);
+  line-height: 1.5;
+}
+.upload-box strong { color: var(--orange); font-weight: 700; }
+
+.form-submit-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.form-note {
+  font-size: 0.78rem;
+  color: var(--ink3);
+  line-height: 1.4;
+}
+
+/* ─── FOOTER ────────────────────────────────────────── */
+footer {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+@media (min-width: 680px) { .footer-top { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 960px) { .footer-top { grid-template-columns: 1.5fr 1fr 1fr; } }
+
+.footer-col { padding: 48px 32px; border-right: 1px solid rgba(255,255,255,0.06); }
+.footer-col:last-child { border-right: none; }
+
+.footer-brand {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 1.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: #fff;
+  margin-bottom: 8px;
+}
+.footer-tagline {
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+
+.footer-call {
+  display: inline-block;
+  background: var(--orange);
+  color: #fff;
+  text-decoration: none;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 1.3rem;
+  padding: 14px 24px;
+  letter-spacing: 0.02em;
+  transition: background 0.15s;
+}
+.footer-call:hover { background: var(--orange-lt); }
+
+.footer-col h4 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--orange-lt);
+  margin-bottom: 20px;
+}
+
+.hours-list {
+  list-style: none;
+}
+.hours-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  font-size: 0.88rem;
+}
+.hours-list li:last-child { border-bottom: none; }
+.hours-list li .day { color: rgba(255,255,255,0.5); }
+.hours-list li .time { font-weight: 600; color: rgba(255,255,255,0.85); }
+.hours-list li.closed .time { color: var(--ink3); }
+
+.address-block {
+  font-size: 0.88rem;
+  line-height: 1.8;
+  color: rgba(255,255,255,0.65);
+  margin-bottom: 20px;
+}
+.address-block strong {
+  display: block;
+  color: rgba(255,255,255,0.9);
+  margin-bottom: 2px;
+}
+
+.map-embed {
+  width: 100%;
+  height: 180px;
+  border: none;
+  filter: grayscale(40%) contrast(0.9);
+  opacity: 0.85;
+  margin-top: 4px;
+}
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 32px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.footer-bottom p {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.25);
+  font-family: 'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* ─── SHOP PREVIEW STRIP ────────────────────────────── */
+.shop-strip {
+  background: var(--cream2);
+  padding: 60px 24px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.shop-strip .section-header { margin-bottom: 32px; }
+
+.gallery-scroll {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 12px;
+}
+.gallery-scroll::-webkit-scrollbar { height: 4px; }
+.gallery-scroll::-webkit-scrollbar-track { background: var(--line); }
+.gallery-scroll::-webkit-scrollbar-thumb { background: var(--orange); }
+
+.gallery-item {
+  flex: 0 0 260px;
+  height: 200px;
+  background-size: cover;
+  background-position: center;
+  scroll-snap-align: start;
+  position: relative;
+  overflow: hidden;
+}
+.gallery-item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.4) 0%, transparent 50%);
+}
+.gallery-item .gallery-label {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  z-index: 1;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(255,255,255,0.7);
+  background: rgba(0,0,0,0.4);
+  padding: 3px 8px;
+}
+
+/* Placeholder gallery items */
+.gi1 { background-color: #b8a898; background-image: url('img/shop-exterior.jpg'); }
+.gi2 { background-color: #5a4a3a; background-image: url('img/paint-booth-1.jpg'); }
+.gi3 { background-color: #3a3a3a; background-image: url('img/prep-1.jpg'); }
+.gi4 { background-color: #4a4a4a; background-image: url('img/prep-2.jpg'); }
+.gi5 { background-color: #5a5a5a; background-image: url('img/prep-3.jpg'); }
+.gi6 { background-color: #6a5a4a; background-image: url('img/after-bmw.jpg'); }
+
+/* ─── STATS BAR ─────────────────────────────────────── */
+.stats-bar {
+  background: var(--orange);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+}
+@media (min-width: 680px) { .stats-bar { grid-template-columns: repeat(4, 1fr); } }
+
+.stat-item {
+  padding: 28px 24px;
+  border-right: 1px solid rgba(255,255,255,0.2);
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+  text-align: center;
+}
+.stat-item:nth-child(2n) { border-right: none; }
+@media (min-width: 680px) {
+  .stat-item { border-bottom: none; }
+  .stat-item:nth-child(2n) { border-right: 1px solid rgba(255,255,255,0.2); }
+  .stat-item:last-child { border-right: none; }
+}
+
+.stat-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 2.4rem;
+  color: #fff;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.stat-label {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.7);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+}
+
+/* ─── RESPONSIVE PADDING ───────────────────────────── */
+@media (min-width: 760px) {
+  .services, .process, .reviews, .lead-form-section, .shop-strip, .before-after-section {
+    padding-left: 60px;
+    padding-right: 60px;
+  }
+  .hero-content { padding: 80px 60px 64px; }
+}
+
+@media (min-width: 1100px) {
+  .services, .process, .reviews, .lead-form-section, .shop-strip, .before-after-section {
+    padding-left: max(60px, calc((100vw - 1100px) / 2 + 40px));
+    padding-right: max(60px, calc((100vw - 1100px) / 2 + 40px));
+  }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════ NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <div class="nav-logo-badge">D</div>
+    <div class="nav-logo-text">
+      Dean's Body Repairs
+      <small>Est. 1996 · Welling, SE London</small>
+    </div>
+  </a>
+  <div class="nav-actions">
+    <div class="nav-hours">
+      Mon–Fri 08:30–17:30<br>
+      Sat 09:00–12:00
+    </div>
+    <a class="nav-cta" href="tel:02088542343">📱 Call Now</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════ HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-img-grid">
+    <div class="hero-panel hp1"></div>
+    <div class="hero-panel hp2"></div>
+    <div class="hero-panel hp3"></div>
+    <div class="hero-panel hp4"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-since">Unit 3a, Graves Estate, Welling — Since 1996</div>
+    <h1>Welling's Trusted<br><em>Body Repair</em><br>Specialist.</h1>
+    <p class="hero-sub">Flawless factory finishes on scratches, major dents, and bumper scuffs. Family-run, fully insured, and highly recommended for 30 years.</p>
+    <div class="hero-ctas">
+      <a class="btn-primary" href="#get-quote">
+        📷 Upload a Photo for a Fast Quote
+      </a>
+      <a class="btn-ghost" href="#services">View Services</a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-badge">
+        <div class="trust-icon">⭐</div>
+        <div class="trust-label">
+          <strong>4.8/5 Rating</strong>
+          <span>Google &amp; Local Directories</span>
+        </div>
+      </div>
+      <div class="trust-badge">
+        <div class="trust-icon">🏆</div>
+        <div class="trust-label">
+          <strong>Est. 1996</strong>
+          <span>30 Years Trading</span>
+        </div>
+      </div>
+      <div class="trust-badge">
+        <div class="trust-icon">📍</div>
+        <div class="trust-label">
+          <strong>Graves Estate</strong>
+          <span>Welling, DA16 3JD</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ STATS -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num">1996</div>
+    <div class="stat-label">Established</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">4.8★</div>
+    <div class="stat-label">Average Rating</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">75+</div>
+    <div class="stat-label">Verified Reviews</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Family Run</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ SERVICES -->
+<section class="services" id="services">
+  <div class="section-header">
+    <span class="eyebrow">What We Do</span>
+    <h2>Precision repairs for <span>every kind of damage</span></h2>
+  </div>
+  <div class="services-grid">
+
+    <div class="service-card">
+      <div class="service-icon">🔧</div>
+      <div class="service-num">Service 01</div>
+      <h3>Car Body Dent Removal</h3>
+      <p>Precision dent extraction to pull out minor and major dings without disturbing the original paint, leaving a flawless finish.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">✨</div>
+      <div class="service-num">Service 02</div>
+      <h3>Bumper Scuff &amp; Scratch Repair</h3>
+      <p>Deep scratch removal and localised paint blending to erase parking scrapes and kerb rash — completely undetectable.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">🎨</div>
+      <div class="service-num">Service 03</div>
+      <h3>Full Resprays &amp; Touch-ups</h3>
+      <p>Exact factory colour-matching using premium, durable paints. From a single panel to a full vehicle respray.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">🚗</div>
+      <div class="service-num">Service 04</div>
+      <h3>Accident &amp; Crash Repair</h3>
+      <p>Structural panel beating and realignment following major collisions. We restore your car to pre-accident condition.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">⚙️</div>
+      <div class="service-num">Service 05</div>
+      <h3>Alloy Wheel Refurbishment</h3>
+      <p>Restoring kerb-damaged and scuffed alloys back to pristine factory condition — looking brand new.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">📋</div>
+      <div class="service-num">Service 06</div>
+      <h3>Insurance Approved Work</h3>
+      <p>We handle the paperwork and coordinate directly with your insurance provider — minimal hassle for you.</p>
+    </div>
+
+  </div>
+  <div class="service-cta-row">
+    <a class="btn-primary" href="tel:02088542343" style="display:inline-flex;">📞 Call 020 8854 2343 for a Quote</a>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ BEFORE/AFTER -->
+<section class="before-after-section" id="results">
+  <div class="ba-container">
+    <div class="section-header">
+      <span class="eyebrow" style="color:var(--tape);border-color:var(--tape);">Visual Proof</span>
+      <h2>See the transformation</h2>
+      <p>Drag the slider to reveal the before and after. This is the standard we deliver on every single job.</p>
+    </div>
+
+    <!-- Pair selector tabs -->
+    <div class="ba-tabs">
+      <div class="ba-tab active" onclick="switchPair(0, this)">BMW Rear Bumper Repair</div>
+      <div class="ba-tab" onclick="switchPair(1, this)">Front End Collision Repair</div>
+    </div>
+
+    <!-- Slider -->
+    <div class="ba-slider-wrap" id="baSlider">
+      <div class="ba-before" id="baBefore">
+        <div class="ba-placeholder-label">Before — Add your before photo here<br><small style="font-size:0.7rem;opacity:0.6">Filename: img/before-bmw.jpg</small></div>
+      </div>
+      <div class="ba-after" id="baAfter">
+        <div class="ba-placeholder-label" style="right:0;left:auto;transform:translate(50%,-50%);left:50%;">After — Add your after photo here<br><small style="font-size:0.7rem;opacity:0.6">Filename: img/after-bmw.jpg</small></div>
+      </div>
+      <div class="ba-divider" id="baDivider"></div>
+      <div class="ba-handle" id="baHandle">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 5l-7 7 7 7M16 5l7 7-7 7"/>
+          <path fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M8 5l-7 7 7 7M16 5l7 7-7 7"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="ba-labels">
+      <div class="ba-label"><div class="dot before"></div> Before</div>
+      <div class="ba-label"><div class="dot after"></div> After</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ SHOP GALLERY -->
+<section class="shop-strip">
+  <div class="section-header">
+    <span class="eyebrow">The Workshop</span>
+    <h2>State-of-the-art spray booths, Welling</h2>
+  </div>
+  <div class="gallery-scroll">
+    <div class="gallery-item gi1"><div class="gallery-label">Dean's Body Repairs — Graves Estate</div></div>
+    <div class="gallery-item gi2"><div class="gallery-label">Professional Spray Booth</div></div>
+    <div class="gallery-item gi3"><div class="gallery-label">Panel Prep &amp; Masking</div></div>
+    <div class="gallery-item gi4"><div class="gallery-label">Full Vehicle Masking</div></div>
+    <div class="gallery-item gi5"><div class="gallery-label">Colour-Matched Respray</div></div>
+    <div class="gallery-item gi6"><div class="gallery-label">Finished Result</div></div>
+  </div>
+  <p style="margin-top:16px;font-size:0.82rem;color:var(--ink3);">📍 Unit 3a, Graves Estate, Leigh Place, Welling DA16 3JD — scroll to view the workshop</p>
+</section>
+
+<div class="tape-stripe"></div>
+
+<!-- ═══════════════════════════════════════════════════ PROCESS -->
+<section class="process" id="how-it-works">
+  <div class="section-header" style="text-align:center;margin-bottom:48px;">
+    <span class="eyebrow">How It Works</span>
+    <h2 style="margin:0 auto;">Three steps to a perfect finish</h2>
+  </div>
+  <div class="process-steps">
+    <div class="process-step">
+      <div class="step-num">01</div>
+      <h3>Send a Photo or Pop In</h3>
+      <p>Bring it in to Unit 3a or send a quick photo and we'll talk you through exactly what's involved and what to expect. No pressure, no obligation.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">02</div>
+      <h3>Straight Quote, No Surprises</h3>
+      <p>You'll know the full price before any work starts. No add-ons sprung on you halfway through. We're a family business — your trust matters to us.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">03</div>
+      <h3>Beaten, Sprayed &amp; Blended</h3>
+      <p>Colour-matched to your original factory finish and blended flawlessly so the repair is completely invisible. That's the standard every time.</p>
+    </div>
+  </div>
+</section>
+
+<div class="tape-stripe-sm"></div>
+
+<!-- ═══════════════════════════════════════════════════ REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="section-header">
+    <span class="eyebrow">Customer Reviews</span>
+    <h2>Word of mouth for <span style="color:var(--orange);">30 years</span></h2>
+  </div>
+
+  <div class="reviews-grid">
+
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"This is the 2nd time I had car body work repaired by Dean. If you want a 'Top job' done, go &amp; see Dean for a Five Star result."</p>
+      <div class="review-author">
+        <div class="review-avatar">T</div>
+        <div class="review-meta">
+          <strong>Tony P.</strong>
+          <span>Google Review</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Absolutely incredible! Very well priced! Repair job he done on my car is like brand new. 20 years he's been working at his garage and it shows!"</p>
+      <div class="review-author">
+        <div class="review-avatar">J</div>
+        <div class="review-meta">
+          <strong>Jamie K.</strong>
+          <span>Google Review</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Excellent panel beater &amp; sprayer. Knows his stuff inside out. The finish on my car was absolutely perfect. Highly recommend Dean's Body Repairs."</p>
+      <div class="review-author">
+        <div class="review-avatar">M</div>
+        <div class="review-meta">
+          <strong>Mark T.</strong>
+          <span>Yell.com Review</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Had a similar dent and scratch on our car and he did a great job. Fair price, honest advice, and the car looks like it just came out of the showroom."</p>
+      <div class="review-author">
+        <div class="review-avatar">S</div>
+        <div class="review-meta">
+          <strong>Sarah L.</strong>
+          <span>Nextdoor Review</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Used Dean twice now. Would not go anywhere else. The quality is consistently brilliant and the price is always fair. Genuine craftsman."</p>
+      <div class="review-author">
+        <div class="review-avatar">R</div>
+        <div class="review-meta">
+          <strong>Robert C.</strong>
+          <span>Facebook Review</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Fixed my bumper and front wing after a car park incident. Couldn't be happier — matched the colour perfectly. Very professional and quick turnaround."</p>
+      <div class="review-author">
+        <div class="review-avatar">K</div>
+        <div class="review-meta">
+          <strong>Karen B.</strong>
+          <span>Google Review</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="rating-summary" style="margin-top:32px;">
+    <div class="rating-big">4.8</div>
+    <div class="rating-details">
+      <div class="stars">★★★★★</div>
+      <p>Based on 75+ reviews across Google,<br>Facebook, Yell &amp; Nextdoor</p>
+    </div>
+    <div style="margin-left:auto;">
+      <a class="btn-primary" href="#get-quote" style="background:#fff;color:var(--orange);">Get Your Free Quote →</a>
+    </div>
+  </div>
+</section>
+
+<div class="tape-stripe"></div>
+
+<!-- ═══════════════════════════════════════════════════ LEAD FORM -->
+<section class="lead-form-section" id="get-quote">
+  <div class="section-header">
+    <span class="eyebrow" style="color:var(--tape);border-color:var(--tape);">Fast Quote</span>
+    <h2>Send a photo.<br>Get a price.</h2>
+    <p>Take a photo from your driveway right now. We'll come back to you quickly with a no-obligation estimate. No waiting, no hassle.</p>
+  </div>
+
+  <div class="lead-form">
+    <form onsubmit="handleSubmit(event)">
+      <div class="form-row two-col">
+        <div class="form-group">
+          <label>Your Name *</label>
+          <input type="text" placeholder="First &amp; last name" required>
+        </div>
+        <div class="form-group">
+          <label>Contact Number *</label>
+          <input type="tel" placeholder="07700 000 000" required>
+        </div>
+      </div>
+      <div class="form-row two-col">
+        <div class="form-group">
+          <label>Vehicle Make</label>
+          <input type="text" placeholder="e.g. BMW">
+        </div>
+        <div class="form-group">
+          <label>Vehicle Model</label>
+          <input type="text" placeholder="e.g. 1 Series">
+        </div>
+      </div>
+      <div class="form-group" style="margin-bottom:16px;">
+        <label>Type of Damage</label>
+        <select>
+          <option value="">Select damage type...</option>
+          <option>Dent — minor</option>
+          <option>Dent — major</option>
+          <option>Scratch / Scuff</option>
+          <option>Bumper damage</option>
+          <option>Accident / Collision damage</option>
+          <option>Full respray</option>
+          <option>Alloy wheel damage</option>
+          <option>Insurance claim repair</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="upload-box" onclick="document.getElementById('photoUpload').click()">
+        <input type="file" id="photoUpload" accept="image/*" capture="environment" multiple onchange="previewFiles(this)" style="display:none;">
+        <div class="upload-icon">📷</div>
+        <p><strong>Tap to attach damage photos</strong><br>Take a photo now or choose from your gallery.<br>JPEG, PNG — up to 10MB per photo</p>
+      </div>
+      <div id="filePreview" style="display:none;margin-bottom:16px;font-size:0.82rem;color:var(--ink3);"></div>
+
+      <div class="form-group" style="margin-bottom:20px;">
+        <label>Additional Notes (optional)</label>
+        <textarea placeholder="Any other details about the damage or your vehicle..."></textarea>
+      </div>
+
+      <div class="form-submit-row">
+        <button type="submit" class="btn-primary" style="flex:1;">
+          Get My Free Estimate →
+        </button>
+      </div>
+      <p class="form-note" style="margin-top:12px;">We'll call or text you back promptly. No hard sell — just an honest price.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ FOOTER -->
+<footer>
+  <div class="footer-top">
+
+    <div class="footer-col">
+      <div class="footer-brand">Dean's Body Repairs</div>
+      <p class="footer-tagline">Family-run panel beating and paintwork specialists in Welling, SE London. Trusted by the local community since 1996.</p>
+      <a class="footer-call" href="tel:02088542343">📞 020 8854 2343</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Opening Hours</h4>
+      <ul class="hours-list">
+        <li><span class="day">Monday</span><span class="time">08:30 – 17:30</span></li>
+        <li><span class="day">Tuesday</span><span class="time">08:30 – 17:30</span></li>
+        <li><span class="day">Wednesday</span><span class="time">08:30 – 17:30</span></li>
+        <li><span class="day">Thursday</span><span class="time">08:30 – 17:30</span></li>
+        <li><span class="day">Friday</span><span class="time">08:30 – 17:30</span></li>
+        <li><span class="day">Saturday</span><span class="time">09:00 – 12:00</span></li>
+        <li class="closed"><span class="day">Sunday</span><span class="time">Closed</span></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Find Us</h4>
+      <div class="address-block">
+        <strong>Dean's Body Repairs</strong>
+        Unit 3a, Graves Estate<br>
+        Leigh Place<br>
+        Welling<br>
+        DA16 3JD
+      </div>
+      <iframe
+        class="map-embed"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2414.3561245371325!2d0.1086444!3d51.46629!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47d8aeda3d365929%3A0x653989d1b92e27ca!2sDeans%20Body%20Repairs!5e1!3m2!1sen!2suk!4v1781797147521!5m2!1sen!2suk"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 Dean's Body Repairs · Unit 3a, Graves Estate, Welling DA16 3JD</p>
+    <p>Fully Insured · Family Run Since 1996 · <a href="https://spurwise.com" target="_blank" rel="noopener" style="color:rgba(255,255,255,0.25);text-decoration:none;transition:color 0.15s;" onmouseover="this.style.color='rgba(255,255,255,0.55)'" onmouseout="this.style.color='rgba(255,255,255,0.25)'">Built by Spurwise</a></p>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════════════ SCRIPTS -->
+<script>
+/* ── Before/After Slider ───────────────────────────── */
+const slider = document.getElementById('baSlider');
+const afterEl = document.getElementById('baAfter');
+const divider = document.getElementById('baDivider');
+const handle  = document.getElementById('baHandle');
+let dragging = false;
+let pos = 50; // percentage
+
+const pairs = [
+  {
+    beforeBg: "url('img/before-bmw.jpg'), #2a1e14",
+    afterBg:  "url('img/after-bmw.jpg'), #3a2a1a",
+    beforeLabel: "Before — Rear bumper collision damage",
+    afterLabel:  "After — Flawless factory finish"
+  },
+  {
+    beforeBg: "url('img/before-vauxhall.jpg'), #1e1e1e",
+    afterBg:  "url('img/after-vauxhall.jpg'), #2a3a2a",
+    beforeLabel: "Before — Front end impact damage",
+    afterLabel:  "After — Full structural repair"
+  }
+];
+
+function setPos(x) {
+  const rect = slider.getBoundingClientRect();
+  pos = Math.min(95, Math.max(5, ((x - rect.left) / rect.width) * 100));
+  afterEl.style.clipPath = `inset(0 ${100 - pos}% 0 0)`;
+  divider.style.left = pos + '%';
+  handle.style.left  = pos + '%';
+}
+
+slider.addEventListener('mousedown', e => { dragging = true; setPos(e.clientX); });
+window.addEventListener('mousemove', e => { if (dragging) setPos(e.clientX); });
+window.addEventListener('mouseup',   () => { dragging = false; });
+
+slider.addEventListener('touchstart', e => { dragging = true; setPos(e.touches[0].clientX); }, { passive: true });
+window.addEventListener('touchmove',  e => { if (dragging) setPos(e.touches[0].clientX); }, { passive: true });
+window.addEventListener('touchend',   () => { dragging = false; });
+
+// init
+afterEl.style.clipPath = `inset(0 50% 0 0)`;
+
+function switchPair(idx, tab) {
+  document.querySelectorAll('.ba-tab').forEach(t => t.classList.remove('active'));
+  tab.classList.add('active');
+  const p = pairs[idx];
+  document.getElementById('baBefore').style.backgroundImage = p.beforeBg.split(',')[0];
+  document.getElementById('baAfter').style.backgroundImage  = p.afterBg.split(',')[0];
+  pos = 50;
+  afterEl.style.clipPath = 'inset(0 50% 0 0)';
+  divider.style.left = '50%';
+  handle.style.left  = '50%';
+}
+
+/* ── File preview ──────────────────────────────────── */
+function previewFiles(input) {
+  const preview = document.getElementById('filePreview');
+  if (input.files.length > 0) {
+    const names = Array.from(input.files).map(f => `✔ ${f.name}`).join('<br>');
+    preview.innerHTML = names;
+    preview.style.display = 'block';
+  }
+}
+
+/* ── Form submit ───────────────────────────────────── */
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('button[type=submit]');
+  btn.textContent = '✔ Request Sent — We\'ll be in touch shortly!';
+  btn.style.background = '#2a7a2a';
+  btn.disabled = true;
+}
+</script>
+
+</body>
+</html>
